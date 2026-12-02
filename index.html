@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://oyotycpqgwonnexgxgdf.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'" />
     <title>Ravella · Les soirées et les bons plans de ta ville</title>
     <link rel="canonical" href="https://ravella.app/" />
     <meta property="og:type" content="website" />
@@ -15,17 +17,7 @@
     <meta name="description" content="Ravella, le réseau social des soirées et des bons plans dans ta ville. Vois ce qui se passe cette semaine, envoie-le à tes potes et partagez vos photos. Bientôt sur iPhone." />
     <meta name="theme-color" content="#F6F6F8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B0B10" media="(prefers-color-scheme: dark)" />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('ravella-theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.setAttribute('data-theme', t);
-            document.documentElement.setAttribute('data-theme-choice', t);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="assets/theme-init.js"></script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/vitrine.css" />

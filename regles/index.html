@@ -3,21 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://oyotycpqgwonnexgxgdf.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'" />
     <title>Règles de la communauté · Ravella</title>
     <meta name="description" content="Les règles à respecter sur Ravella, dans l’appli comme pendant les sorties." />
     <meta name="theme-color" content="#F6F6F8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B0B10" media="(prefers-color-scheme: dark)" />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('ravella-theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.setAttribute('data-theme', t);
-            document.documentElement.setAttribute('data-theme-choice', t);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="../assets/theme-init.js"></script>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/style.css" />
     <script src="../assets/site.js" defer></script>
