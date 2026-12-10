@@ -69,7 +69,7 @@
     });
   }
 
-  // ---------- Formulaires (liste d'attente, contact partenaire) ----------
+  // ---------- Formulaires (contact partenaire) ----------
   var MSG = {
     required: 'Ce champ est obligatoire.',
     email: 'Cette adresse e-mail semble incomplète.',
@@ -79,7 +79,6 @@
     tooMany: 'Plusieurs envois d’affilée : réessaie dans une heure.',
     closed: 'Le formulaire ouvre bientôt. En attendant : ' + EMAIL,
     sent: {
-      'liste-attente': 'C’est noté. On t’écrit au lancement.',
       'contact-partenaire': 'Merci, c’est envoyé. On revient vers toi par e-mail ou par téléphone.',
     },
   };
@@ -93,26 +92,25 @@
     'Lieu de soirée': 'lieu',
     'Organisateur de soirées': 'organisateur',
     'Club ou événement sportif': 'sport',
-    'Asso étudiante': 'asso',
+    Association: 'asso',
     Autre: 'autre',
   };
   function submitForm(name, data) {
     var cfg = window.RAVELLA_SITE_CONFIG;
     if (!cfg || !cfg.url || !cfg.key || !window.fetch) return Promise.resolve('closed');
-    var form = name === 'contact-partenaire' ? 'partner' : 'waitlist';
-    var payload =
-      form === 'partner'
-        ? {
-            email: data.email,
-            name: data.nom,
-            organisation: data.etablissement,
-            org_type: TYPES[data.type] || 'autre',
-            city: data.ville,
-            phone: data.telephone,
-            message: data.message,
-            consent: data.consentement === true,
-          }
-        : { email: data.email };
+    // Seul le formulaire de contact partenaire existe (liste d'attente retirée le 10/12/2026).
+    if (name !== 'contact-partenaire') return Promise.resolve('closed');
+    var form = 'partner';
+    var payload = {
+      email: data.email,
+      name: data.nom,
+      organisation: data.etablissement,
+      org_type: TYPES[data.type] || 'autre',
+      city: data.ville,
+      phone: data.telephone,
+      message: data.message,
+      consent: data.consentement === true,
+    };
     return fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/site_submit', {
       method: 'POST',
       headers: {

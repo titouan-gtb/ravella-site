@@ -713,3 +713,43 @@ li::marker {
   margin-top: 20px;
   font-weight: 600;
 }
+.invite-cta {
+  margin: 20px 0 0;
+}
+
+/* Pages légales : sommaire sans puces (les titres sont déjà numérotés), sous-listes */
+.toc-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.legal ul ul {
+  margin: 8px 0 0;
+}
+.legal .see-also {
+  margin-top: 40px;
+}
+
+/* « Bientôt sur l'App Store » : mention sans lien (liste d'attente retirée le 10/12/2026) */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.soon-store {
+  cursor: default;
+  margin-top: 0;
+}
+@media (max-width: 479px) {
+  .top .soon {
+    display: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2FVP86C8V6.fr.ravella.app"],
+        "components": [
+          { "/": "/invite/*", "comment": "Invitation d'un pote" },
+          { "/": "/sortie/*", "comment": "Soirée, bon plan ou événement envoyé par un pote" }
+        ]
+      }
+    ]
+  }
+}
